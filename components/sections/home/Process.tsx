@@ -27,6 +27,8 @@ export function Process() {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
+      // Stop the mobile address bar (which changes the viewport height) from re-laying out every trigger.
+      ScrollTrigger.config({ ignoreMobileResize: true });
       const mm = gsap.matchMedia();
       ctx = mm;
       const stepsEls = gsap.utils.toArray<HTMLElement>("[data-step]", el);
@@ -35,7 +37,7 @@ export function Process() {
         stepsEls.forEach((s, i) => s.setAttribute("data-on", String(i === 0 || progress >= i / stepsEls.length)));
       };
 
-      mm.add("(min-width: 1024px)", () => {
+      mm.add("(min-width: 1024px) and (pointer: fine)", () => {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: el.querySelector("[data-pin]"),
@@ -49,7 +51,7 @@ export function Process() {
         tl.fromTo(el.querySelector("[data-line-h]"), { scaleX: 0 }, { scaleX: 1, ease: "none" });
       });
 
-      mm.add("(max-width: 1023px)", () => {
+      mm.add("(max-width: 1023px), (pointer: coarse)", () => {
         gsap.fromTo(
           el.querySelector("[data-line-v]"),
           { scaleY: 0 },
@@ -78,7 +80,7 @@ export function Process() {
 
   return (
     <section ref={root} className="relative" aria-labelledby="process-title">
-      <div data-pin className="relative flex min-h-screen items-center overflow-hidden py-24 lg:py-0">
+      <div data-pin className="relative flex items-center overflow-hidden py-24 desk:min-h-screen desk:py-0">
         <div className="bg-grid pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]" aria-hidden="true" />
         <Container className="relative">
           <div className="max-w-2xl">
@@ -104,7 +106,7 @@ export function Process() {
                   <span className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/15 bg-navy font-display text-sm font-bold text-mist transition-all duration-500 group-data-[on=true]:border-teal group-data-[on=true]:bg-teal group-data-[on=true]:text-navy group-data-[on=true]:shadow-[0_0_30px_rgba(20,184,166,0.6)]">
                     {s.n}
                   </span>
-                  <div className="transition-all duration-700 lg:mt-10 lg:translate-y-4 lg:opacity-70 group-data-[on=true]:translate-y-0 group-data-[on=true]:opacity-100">
+                  <div className="transition-all duration-700 lg:mt-10 desk:translate-y-4 desk:opacity-70 group-data-[on=true]:translate-y-0 group-data-[on=true]:opacity-100">
                     <h3 className="font-display text-2xl font-bold sm:text-3xl">{s.title}</h3>
                     <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-mist">{s.body}</p>
                   </div>

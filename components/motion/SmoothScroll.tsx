@@ -26,7 +26,9 @@ export function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    // Smooth scrolling is a desktop enhancement only. Touch devices keep native momentum
+    // scrolling, which is smoother and avoids Safari repaint glitches.
+    if (prefersReducedMotion() || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     let cancelled = false;
     import("lenis").then(({ default: LenisCtor }) => {
       if (cancelled) return;

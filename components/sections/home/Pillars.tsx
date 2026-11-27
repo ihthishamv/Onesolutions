@@ -33,7 +33,7 @@ export function Pillars() {
                     isActive ? "border-teal/50 bg-gradient-to-br from-navy-700 to-navy-800" : "border-white/[0.08] bg-navy-800/60 hover:border-white/20"
                   }`}
                 >
-                  <div className={`pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-teal/25 blur-3xl transition-opacity duration-700 ${isActive ? "opacity-100" : "opacity-0"}`} aria-hidden="true" />
+                  <div className={`pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(20,184,166,0.4),transparent_68%)] transition-opacity duration-700 ${isActive ? "opacity-100" : "opacity-0"}`} aria-hidden="true" />
                   <button
                     type="button"
                     onClick={() => setActive(i)}

@@ -79,7 +79,7 @@ function ManualItem({ label, i, chaos, p }: { label: string; i: number; chaos: M
   return (
     <motion.li
       style={{ rotate, x, opacity }}
-      className="flex items-center gap-2 rounded-lg border border-dashed border-navy/25 bg-white px-3 py-3 text-sm font-medium text-navy shadow-sm sm:px-4"
+      className="flex items-center gap-2 rounded-lg border border-dashed border-navy/25 bg-white px-2.5 py-2.5 text-[13px] font-medium leading-snug sm:px-4 sm:py-3 sm:text-sm text-navy shadow-sm sm:px-4"
     >
       <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
       {label}
@@ -93,7 +93,7 @@ function AutoItem({ label, i, order }: { label: string; i: number; order: Motion
   return (
     <motion.li
       style={{ opacity, x }}
-      className="relative flex items-center gap-2 rounded-lg bg-navy px-3 py-3 text-sm font-medium text-white shadow-[0_12px_30px_-14px_rgba(11,31,58,0.6)] sm:px-4"
+      className="relative flex items-center gap-2 rounded-lg bg-navy px-2.5 py-2.5 text-[13px] font-medium leading-snug sm:px-4 sm:py-3 sm:text-sm text-white shadow-[0_12px_30px_-14px_rgba(11,31,58,0.6)] sm:px-4"
     >
       <span className="relative z-10 h-2 w-2 shrink-0 rounded-full bg-teal shadow-[0_0_10px_#14b8a6]" aria-hidden="true" />
       {label}

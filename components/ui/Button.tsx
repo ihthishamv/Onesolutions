@@ -7,7 +7,7 @@ type Variant = "primary" | "ghost" | "dark";
 
 const styles: Record<Variant, string> = {
   primary: "bg-teal text-navy hover:bg-teal-light shadow-[0_10px_40px_-10px_rgba(20,184,166,0.7)]",
-  ghost: "border border-white/20 text-white hover:border-teal hover:text-teal-light bg-white/[0.03] backdrop-blur",
+  ghost: "border border-white/20 text-white hover:border-teal hover:text-teal-light bg-white/[0.04]",
   dark: "bg-navy text-white hover:bg-navy-700",
 };
 
@@ -17,7 +17,9 @@ export function ButtonLink({
   variant = "primary",
   arrow = true,
   className = "",
+  block = false,
 }: {
+  block?: boolean;
   href: string;
   children: ReactNode;
   variant?: Variant;
@@ -25,7 +27,7 @@ export function ButtonLink({
   className?: string;
 }) {
   return (
-    <Magnetic>
+    <Magnetic className={block ? "w-full" : ""}>
       <Link
         href={href}
         className={`group inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition-colors duration-300 ${styles[variant]} ${className}`}

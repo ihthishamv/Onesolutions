@@ -62,7 +62,10 @@ export function ServicesExplorerView({ initial = "all" }: { initial?: Filter }) 
               role="tab"
               aria-selected={on}
               aria-controls="services-panel"
-              onClick={() => choose(t.id)}
+              onClick={(e) => {
+                choose(t.id);
+                e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+              }}
               className={`relative shrink-0 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${on ? "text-navy" : "text-mist hover:text-white"}`}
             >
               {on ? <motion.span layoutId="svc-tab" className="absolute inset-0 rounded-full bg-teal" transition={{ type: "spring", stiffness: 400, damping: 34 }} /> : null}
@@ -84,7 +87,7 @@ export function ServicesExplorerView({ initial = "all" }: { initial?: Filter }) 
                 {visible.map((s) => {
                   const on = current === s.id;
                   return (
-                    <motion.li key={s.id} layout initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} transition={{ duration: 0.35 }}>
+                    <motion.li key={s.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={{ duration: 0.3 }}>
                       <a
                         href={`#${s.id}`}
                         onClick={(e) => {
@@ -109,18 +112,22 @@ export function ServicesExplorerView({ initial = "all" }: { initial?: Filter }) 
 
         {/* Service sections */}
         <div id="services-panel" role="tabpanel" className="lg:col-span-8">
-          <AnimatePresence mode="popLayout" initial={false}>
+          {/* One keyed wrapper fades out/in on filter change. Cheap opacity/transform only,
+              no layout animation (that caused jank and flashes on phones). */}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={filter}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            >
             {visible.map((s) => {
               const pillar = pillars.find((p) => p.id === s.pillar)!;
               return (
-                <motion.section
+                <section
                   key={s.id}
                   id={s.id}
-                  layout
-                  initial={{ opacity: 0, y: 40, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.25 } }}
-                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                   aria-labelledby={`${s.id}-title`}
                   className={`relative mb-8 scroll-mt-28 overflow-hidden rounded-3xl border p-7 sm:p-10 ${
                     s.highlight ? "border-teal/50 bg-gradient-to-br from-teal/[0.14] via-navy-800 to-navy-900 shadow-[0_30px_80px_-40px_rgba(20,184,166,0.6)]" : "border-white/[0.08] bg-navy-800/50"
@@ -156,9 +163,10 @@ export function ServicesExplorerView({ initial = "all" }: { initial?: Filter }) 
                       </p>
                     ) : null}
                   </div>
-                </motion.section>
+                </section>
               );
             })}
+            </motion.div>
           </AnimatePresence>
         </div>
       </div>

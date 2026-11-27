@@ -20,6 +20,8 @@ export default function NetworkCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Phones/tablets: fewer nodes, lower pixel density and shorter links keep it well above 60fps.
+    const touch = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     let w = 0,
       h = 0,
@@ -30,17 +32,22 @@ export default function NetworkCanvas() {
       last = performance.now();
     const mouse = { x: -9999, y: -9999, active: false };
     const pulses: Pulse[] = [];
-    const LINK = 130;
+    const LINK = touch ? 105 : 130;
+    let lastW = 0;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Mobile browsers resize the viewport height when the address bar shows/hides while scrolling.
+      // Ignore height-only changes so the network does not reset (that looked like a blink).
+      if (touch && lastW && Math.abs(rect.width - lastW) < 2 && pts.length) return;
+      lastW = rect.width;
+      dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.5 : 2);
       w = rect.width;
       h = rect.height;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(90, Math.max(28, (w * h) / 15000)));
+      const count = Math.round(Math.min(touch ? 42 : 90, Math.max(24, (w * h) / (touch ? 17000 : 15000))));
       pts = Array.from({ length: count }, () => {
         const x = Math.random() * w;
         const y = Math.random() * h;

@@ -14,7 +14,7 @@ export function Magnetic({ children, strength = 0.3, className = "" }: { childre
   return (
     <span
       ref={ref}
-      className={`inline-block will-change-transform transition-transform duration-300 ease-out ${className}`}
+      className={`inline-block transition-transform duration-300 ease-out ${className}`}
       onPointerMove={(e) => {
         if (!ok() || !ref.current) return;
         const r = ref.current.getBoundingClientRect();

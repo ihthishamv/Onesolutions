@@ -25,6 +25,8 @@ export function IndustriesStrip() {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
+      // Stop the mobile address bar (which changes the viewport height) from re-laying out every trigger.
+      ScrollTrigger.config({ ignoreMobileResize: true });
       const mm = gsap.matchMedia();
       ctx = mm;
       mm.add("(min-width: 1024px) and (pointer: fine)", () => {
@@ -51,7 +53,7 @@ export function IndustriesStrip() {
   }, []);
 
   return (
-    <section ref={root} className="relative flex min-h-screen flex-col justify-center overflow-hidden py-24" aria-labelledby="industries-title">
+    <section ref={root} className="relative flex flex-col justify-center overflow-hidden py-24 desk:min-h-screen" aria-labelledby="industries-title">
       <Container>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -68,7 +70,7 @@ export function IndustriesStrip() {
 
       <ul
         ref={track}
-        className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:px-8 lg:w-max lg:overflow-visible lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-16"
+        className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:px-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] desk:w-max desk:snap-none desk:overflow-visible desk:pr-16"
         aria-label="Industries we serve"
       >
         {industries.map((ind, i) => (
@@ -78,7 +80,7 @@ export function IndustriesStrip() {
               className="group relative flex h-[360px] flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-navy-800 to-navy-900 p-8 transition-colors duration-500 hover:border-teal/50"
             >
               <div className="bg-grid pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100" aria-hidden="true" />
-              <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-teal/10 blur-3xl transition-all duration-700 group-hover:bg-teal/30" aria-hidden="true" />
+              <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(20,184,166,0.3),transparent_68%)] opacity-50 transition-opacity duration-700 group-hover:opacity-100" aria-hidden="true" />
               <div className="relative flex items-center justify-between">
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-teal/10 text-teal ring-1 ring-teal/30 transition-transform duration-500 group-hover:scale-110">
                   <Icon name={ind.icon} className="h-7 w-7" />

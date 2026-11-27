@@ -6,7 +6,7 @@ import { playLogoAnimation } from "./playLogoAnimation";
 
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`font-display font-bold tracking-tight leading-none ${className}`}>
+    <span className={`whitespace-nowrap font-display font-bold tracking-tight leading-none ${className}`}>
       One <span className="font-medium text-teal">Solutions</span>
     </span>
   );

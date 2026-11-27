@@ -15,8 +15,8 @@ export function Hero() {
       <div className="absolute inset-0 -z-10" aria-hidden="true">
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
         <NetworkCanvas />
-        <div className="absolute -right-40 top-1/4 h-[520px] w-[520px] rounded-full bg-teal/20 blur-[140px]" />
-        <div className="absolute -left-40 bottom-0 h-[380px] w-[380px] rounded-full bg-teal-dark/15 blur-[120px]" />
+        <div className="absolute -right-40 top-1/4 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(20,184,166,0.26),transparent_68%)]" />
+        <div className="absolute -left-40 bottom-0 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(13,148,136,0.2),transparent_68%)]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-navy" />
       </div>
 
@@ -55,7 +55,7 @@ export function Hero() {
         <div className="hero-fade relative mx-auto flex aspect-square w-56 items-center justify-center sm:w-72 lg:col-span-5 lg:w-full lg:max-w-[440px]" style={{ animationDelay: "calc(var(--hero-delay) + 0.3s)" }}>
           <div className="absolute inset-0 rounded-full border border-teal/15" aria-hidden="true" />
           <div className="absolute inset-[12%] rounded-full border border-dashed border-teal/20 motion-safe:animate-[spin_40s_linear_infinite]" aria-hidden="true" />
-          <div className="absolute inset-[24%] rounded-full bg-teal/10 blur-2xl" aria-hidden="true" />
+          <div className="absolute inset-[24%] rounded-full bg-[radial-gradient(circle,rgba(20,184,166,0.25),transparent_68%)]" aria-hidden="true" />
           <LogoButton withWordmark={false} markClassName="h-full w-full" className="relative z-10 h-[56%] w-[56%] justify-center rounded-full" />
           <p className="absolute -bottom-2 text-center text-xs text-mist/80" aria-hidden="true">
             Click the mark
@@ -63,7 +63,7 @@ export function Hero() {
         </div>
       </Container>
 
-      <a href="#problem" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-mist md:flex">
+      <a href="#problem" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-mist desk:flex">
         Scroll
         <span className="block h-10 w-px overflow-hidden bg-white/15" aria-hidden="true">
           <span className="block h-4 w-px bg-teal motion-safe:animate-[scrollcue_1.8s_ease-in-out_infinite]" />

@@ -26,14 +26,11 @@ export function Navbar() {
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
+    // No body overflow toggling: on iOS Safari that forces a relayout that made the menu blink.
+    // The menu is opaque and blocks touch scrolling itself (touch-none + overscroll-contain).
     const lenis = getLenis();
-    if (open) {
-      lenis?.stop();
-      document.body.style.overflow = "hidden";
-    } else {
-      lenis?.start();
-      document.body.style.overflow = "";
-    }
+    if (open) lenis?.stop();
+    else lenis?.start();
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -53,15 +50,19 @@ export function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-[80] transition-all duration-500 ${
-          scrolled && !open ? "border-b border-white/[0.06] bg-navy/75 backdrop-blur-xl" : "border-b border-transparent"
-        }`}
-      >
-        <nav aria-label="Main" className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8 h-[72px]">
+      <header className="fixed inset-x-0 top-0 z-[80] [transform:translateZ(0)]">
+        {/* Background fades with opacity only (never toggles backdrop-filter, which flickers on iOS Safari).
+            Blur is desktop-only; phones get a near-solid background, which is cheaper and steadier. */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 border-b border-white/[0.06] bg-navy/95 transition-opacity duration-300 md:bg-navy/75 md:backdrop-blur-xl ${
+            scrolled || open ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <nav aria-label="Main" className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
           <LogoButton onActivate={onLogo} markClassName="h-9 w-9" wordmarkClassName="text-lg" />
 
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="hidden items-center gap-1 lg:flex">
             {site.nav.map((item) => {
               const active = pathname.startsWith(item.href);
               return (
@@ -83,7 +84,7 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <ButtonLink href="/contact" className="!min-h-10 !px-5 !py-2 text-sm">
               Book a consultation
             </ButtonLink>
@@ -92,7 +93,7 @@ export function Navbar() {
           <button
             ref={toggleRef}
             type="button"
-            className="relative z-[90] flex h-11 w-11 items-center justify-center rounded-full border border-white/15 md:hidden"
+            className="relative z-[90] flex h-11 w-11 items-center justify-center rounded-full border border-white/15 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -113,13 +114,13 @@ export function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-[79] flex flex-col bg-navy-900 px-6 pb-10 pt-28 md:hidden"
-            initial={{ clipPath: "circle(0% at calc(100% - 42px) 36px)" }}
-            animate={{ clipPath: "circle(150% at calc(100% - 42px) 36px)" }}
-            exit={{ clipPath: "circle(0% at calc(100% - 42px) 36px)" }}
-            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 z-[79] flex touch-none flex-col overscroll-contain bg-navy-900 px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-28 lg:hidden"
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+            <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
             <ul className="relative flex flex-col gap-2">
               {[{ label: "Home", href: "/" }, ...site.nav].map((item, i) => (
                 <motion.li
@@ -127,7 +128,7 @@ export function Navbar() {
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 20 }}
-                  transition={{ delay: 0.15 + i * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ delay: 0.08 + i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <Link
                     href={item.href}
@@ -146,9 +147,9 @@ export function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ delay: 0.5 }}
+              transition={{ delay: 0.3 }}
             >
-              <ButtonLink href="/contact" className="w-full justify-center">
+              <ButtonLink href="/contact" block className="w-full justify-center">
                 Book a consultation
               </ButtonLink>
               <p className="mt-6 text-sm text-mist">
